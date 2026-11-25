@@ -4320,7 +4320,7 @@ between.
 The style of the header will be atx (hash marks) unless
 SETEXT is non-nil, in which case a setext-style (underlined)
 header will be inserted."
-  (interactive "p\nsHeader text: ")
+  (interactive "p")
   (setq level (min (max (or level 1) 1) (if setext 2 6)))
   ;; Determine header text if not given
   (when (null text)

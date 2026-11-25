@@ -612,7 +612,8 @@ When region starts/ends with spaces"
       (forward-word)
       (should (string-equal (buffer-substring (region-beginning) (region-end))
                             "one"))
-      (markdown-insert-header-atx-4)
+      (let ((current-prefix-arg 4))
+        (call-interactively 'markdown-insert-header))
       (should (= (point) 16))
       (should (string-equal (buffer-substring (point-min) (point-max))
                             "line \n\n#### one ####\n\nline two\n")))))
@@ -656,7 +657,8 @@ When region starts/ends with spaces"
   "Test ATX header insertion when replacing an existing ATX header."
   (let ((markdown-asymmetric-header nil))
     (markdown-test-string "## replace ##\n"
-      (markdown-insert-header-atx-4)
+      (let ((current-prefix-arg 4))
+        (call-interactively 'markdown-insert-header))
       (should (string-equal (buffer-string) "#### replace ####\n\n"))
       (should (looking-at " ####\n")))))
 

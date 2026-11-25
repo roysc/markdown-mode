@@ -7,6 +7,8 @@
 *   New Features:
 
 *   Bug fixes:
+    - `markdown-insert-header` uses the region or current line when called
+      interactively instead of always prompting for header text
     - `markdown-table-align` now handles fullwidth characters correctly [gh-937][]
     - Bold, italic, and other inline constructs spanning a line break are
       now fontified when `jit-lock` fontifies the buffer in chunks
